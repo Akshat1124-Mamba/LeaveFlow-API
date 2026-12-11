@@ -5,6 +5,16 @@
 
 An original **Full Stack .NET 8 + Angular 18** application for employee leave management, manager approval workflows, JWT role-based access control (RBAC), and compliance audit logging — backed by **Entity Framework Core** and **Microsoft SQL Server**.
 
+## Architecture
+
+`mermaid
+flowchart LR
+    UI["Angular 18 SPA<br/>(Standalone + Bootstrap 5)"] -->|"/api/* (JWT Bearer)"| API["ASP.NET Core 8 Web API<br/>(Controllers + Middleware)"]
+    API --> SVC["LeaveService & TokenService<br/>(RBAC + Overlap + Audit Rules)"]
+    SVC --> EF["EF Core 8<br/>(AppDbContext)"]
+    EF --> DB[("Microsoft SQL Server 2022")]
+`
+
 ## Problem Solved
 
 Organizations need predictable leave-approval pipelines with date-overlap prevention, manager-level authorization boundaries, and an immutable audit trail of every status change. LeaveFlow implements these rules end-to-end across an **ASP.NET Core 8 Web API** and an **Angular 18 + Bootstrap 5** SPA, complete with xUnit tests and Docker Compose.
@@ -41,14 +51,14 @@ Organizations need predictable leave-approval pipelines with date-overlap preven
 ## Quick Start
 
 ### Option 1: Docker Compose (Full Stack: SQL Server + .NET API + Angular)
-```bash
+`ash
 docker compose up --build
-```
+`
 - **Angular App:** `http://localhost:4200`
 - **Swagger UI:** `http://localhost:8080/swagger`
 
 ### Option 2: Run Backend & Frontend Locally
-```bash
+`ash
 # Terminal 1 — .NET 8 API (InMemory DB)
 dotnet restore
 dotnet test
@@ -58,7 +68,7 @@ dotnet run --project src/LeaveFlow.Api --UseInMemoryDatabase=true
 cd frontend
 npm install
 npm start
-```
+`
 
 ### Seeded Demo Credentials
 - **Admin:** `admin@leaveflow.local` / `Admin@123`
