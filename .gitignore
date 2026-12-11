@@ -8,3 +8,6 @@ obj/
 *.log
 appsettings.Development.json
 .env
+node_modules/
+frontend/dist/
+frontend/.angular/

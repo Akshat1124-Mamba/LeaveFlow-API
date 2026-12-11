@@ -1,30 +1,29 @@
-# LeaveFlow API
+# LeaveFlow — Full Stack .NET 8 & Angular 18 Leave Approval System
 
 [![.NET 8 Build & Test](https://github.com/Akshat1124-Mamba/LeaveFlow-API/actions/workflows/ci.yml/badge.svg)](https://github.com/Akshat1124-Mamba/LeaveFlow-API/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-An original **ASP.NET Core 8 Web API** for employee leave management, manager approval workflows, role-based access control (RBAC), and compliance audit logging — backed by **Entity Framework Core** and **Microsoft SQL Server**.
+An original **Full Stack .NET 8 + Angular 18** application for employee leave management, manager approval workflows, JWT role-based access control (RBAC), and compliance audit logging — backed by **Entity Framework Core** and **Microsoft SQL Server**.
 
 ## Problem Solved
 
-Organizations need predictable leave-approval pipelines with overlap prevention, manager-level authorization boundaries, and an immutable audit trail of every status change. LeaveFlow API implements these rules cleanly in a layered REST API with automated xUnit test coverage and Docker support.
+Organizations need predictable leave-approval pipelines with date-overlap prevention, manager-level authorization boundaries, and an immutable audit trail of every status change. LeaveFlow implements these rules end-to-end across an **ASP.NET Core 8 Web API** and an **Angular 18 + Bootstrap 5** SPA, complete with xUnit tests and Docker Compose.
 
 ## Key Features
 
-- **JWT Authentication & RBAC:** `Employee`, `Manager`, and `Admin` roles enforced via `[Authorize(Roles = ...)]` and manager-to-employee ownership checks.
+- **JWT Authentication & RBAC (API + Angular):** `Employee`, `Manager`, and `Admin` roles enforced via `[Authorize(Roles = ...)]`, Angular route guards (`authGuard`, `roleGuard`), and a functional JWT HTTP interceptor.
 - **Overlap & Business Rule Validation:** Prevents overlapping `Pending`/`Approved` leave dates, enforces `EndDate >= StartDate`, and requires a reviewer comment on rejections.
 - **Immutable Audit Trail (`AuditLogs`):** Records `Submitted`, `Approved`, `Rejected`, and `Cancelled` transitions with `OldValue`, `NewValue`, `PerformedByUserId`, and UTC timestamp.
-- **Global Error Handling:** `ExceptionHandlingMiddleware` returns RFC 7807 `ProblemDetails` JSON responses.
-- **Swagger / OpenAPI:** Interactive Swagger UI with JWT Bearer authorization support.
-- **Seeded Demo Accounts:** Auto-seeds Admin, Manager, and Employee accounts on startup for instant testing.
+- **Angular 18 Standalone UI (`frontend/`):** Login with 1-click demo accounts, Employee leave submission/cancellation, Manager pending approvals queue, and Admin audit log viewer.
+- **Global Error Handling & Swagger:** `ExceptionHandlingMiddleware` returns RFC 7807 `ProblemDetails`; Swagger UI supports Bearer JWT auth.
 
 ## Tech Stack
 
-- **Runtime & Framework:** .NET 8, ASP.NET Core Web API, C#
-- **ORM & Database:** Entity Framework Core 8, Microsoft SQL Server (with InMemory option for quick local testing)
+- **Backend:** .NET 8, ASP.NET Core Web API, C#, Entity Framework Core 8, Microsoft SQL Server
+- **Frontend:** Angular 18 (Standalone Components, Signals), TypeScript, Bootstrap 5
 - **Auth & Security:** JWT Bearer Authentication, BCrypt password hashing
 - **Testing & CI:** xUnit, GitHub Actions
-- **Containers:** Docker, Docker Compose (API + SQL Server 2022)
+- **Containers:** Docker, Docker Compose (SQL Server 2022 + .NET API + Nginx/Angular)
 
 ## API Endpoints
 
@@ -41,17 +40,24 @@ Organizations need predictable leave-approval pipelines with overlap prevention,
 
 ## Quick Start
 
-### Option 1: Docker Compose (API + SQL Server 2022)
+### Option 1: Docker Compose (Full Stack: SQL Server + .NET API + Angular)
 ```bash
 docker compose up --build
 ```
-Open Swagger UI at `http://localhost:8080/swagger`.
+- **Angular App:** `http://localhost:4200`
+- **Swagger UI:** `http://localhost:8080/swagger`
 
-### Option 2: Local .NET 8 CLI (InMemory DB)
+### Option 2: Run Backend & Frontend Locally
 ```bash
+# Terminal 1 — .NET 8 API (InMemory DB)
 dotnet restore
 dotnet test
 dotnet run --project src/LeaveFlow.Api --UseInMemoryDatabase=true
+
+# Terminal 2 — Angular 18 Frontend
+cd frontend
+npm install
+npm start
 ```
 
 ### Seeded Demo Credentials
